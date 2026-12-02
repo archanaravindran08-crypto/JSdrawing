@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drawing Application</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: lightblue;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        canvas {
+            background-color: white;
+            border: 2px solid black;
+            cursor: crosshair;
+        }
+
+        select {
+            padding: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Drawing Application</h1>
+
+    <label>Select Shape:</label>
+
+    <select id="shape">
+        <option value="line">Line</option>
+        <option value="rectangle">Rectangle</option>
+        <option value="circle">Circle</option>
+    </select>
+
+    <br><br>
+
+    <canvas id="myCanvas" width="600" height="350">
+    </canvas>
+
+    <script>
+
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let startX, startY;
+
+        canvas.addEventListener("mousedown", function(e) {
+            startX = e.offsetX;
+            startY = e.offsetY;
+        });
+
+        canvas.addEventListener("mouseup", function(e) {
+
+            let endX = e.offsetX;
+            let endY = e.offsetY;
+
+            let shape = document.getElementById("shape").value;
+
+            ctx.beginPath();
+
+            if (shape === "line") {
+
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+
+            }
+
+            else if (shape === "rectangle") {
+
+                ctx.strokeRect(startX, startY,
+                    endX - startX, endY - startY);
+
+            }
+
+            else if (shape === "circle") {
+
+                let radius = Math.sqrt(
+                    (endX - startX) ** 2 +
+                    (endY - startY) ** 2
+                );
+
+                ctx.arc(startX, startY, radius, 0, 2 * Math.PI);
+                ctx.stroke();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
